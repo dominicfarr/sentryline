@@ -4,6 +4,8 @@
 
 A small, auditable, multi-camera incident-intelligence pipeline built on pretrained computer-vision models and an LLM — exploring how this class of physical-security-AI product gets built under the hood.
 
+<details>
+<summary>First time? Development setup</summary>
 ## Development setup
 
 **Once per machine.** These install for your user, so you don't need a venv:
@@ -21,3 +23,4 @@ pre-commit install --install-hooks
 This installs the hooks for both the `pre-commit` and `commit-msg` stages.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and the commit message format, and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the development practices.
+</details>
