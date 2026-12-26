@@ -42,6 +42,25 @@ The single SQLite store every Tracked Object, Confirmed Match, and Flagged
 Incident is written to. The one shared source every view (report, tracking
 view, timeline) reads from.
 
+**Footage Source**:
+The seam between the Pipeline and wherever camera footage comes from. This
+project implements only a Recorded Clip adapter behind it; a production
+deployment would add a live-feed adapter behind the same seam without
+changing anything else.
+_Avoid_: "reads the video files" — name the seam, not today's adapter
+
+**Pipeline**:
+The batch process that ingests footage through the Footage Source, runs
+detection, tracking, and matching, and writes the results to the Event
+Log. Runs once per demo; there is no live/continuous loop.
+
+**Report Generator**:
+The Sentryline component that *requests* a drafted narrative — distinct
+from Ollama, which *generates* it. Triggered on demand by the Operator
+Dashboard, not automatically by the Pipeline: nothing is drafted until an
+Operator asks for it. Builds a prompt from a Flagged Incident's facts,
+sends it to Ollama, and writes the returned text back as a draft report.
+
 **Operator Confirmation**:
 The human sign-off step before an Automated Event Report counts as final —
 mirrors the real product's "operator-confirmed" claim. An unconfirmed
