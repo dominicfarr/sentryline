@@ -85,6 +85,24 @@ from Ollama, which *generates* it. Triggered on demand by the Operator
 Dashboard, not automatically by the Pipeline: nothing is drafted until an
 Operator asks for it. Builds a prompt from a Flagged Incident's facts,
 sends it to Ollama, and writes the returned text back as a draft report.
+Internally: Incident Fact Reader, Narrative Generator, Draft Writer.
+
+**Incident Fact Reader**:
+The Report Generator component that reads a Flagged Incident's full
+context from the Event Log — the incident, its backpack Tracked
+Object(s), the Confirmed Match, and the Detected Crop thumbnails.
+
+**Narrative Generator**:
+The seam between Report Generator and whatever drafts the narrative. This
+project implements only an Ollama Client adapter (qwen3:8b) behind it —
+same seam-plus-adapter shape as Footage Source/Recorded Clip Adapter in
+Pipeline.
+_Avoid_: "the Ollama call" — name the seam, not today's adapter
+
+**Draft Writer**:
+The Report Generator component that assembles the fact table and the
+narrative text into the draft Automated Event Report, and writes it to
+the Event Log as unconfirmed.
 
 **Operator Confirmation**:
 The human sign-off step before an Automated Event Report counts as final —
