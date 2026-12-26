@@ -56,8 +56,8 @@ flowchart TD
     Footage -->|frames, per camera| Detector
     Detector -->|detections, per frame| Tracker
     Tracker -->|backpack Tracked Objects<br/>+ crops| Matcher
-    Tracker -->|person Tracked Objects<br/>(in-memory only)| Incident
-    Tracker -->|backpack Tracked Objects<br/>(in-memory)| Incident
+    Tracker -->|person Tracked Objects,<br/>in-memory only| Incident
+    Tracker -->|backpack Tracked Objects,<br/>in-memory| Incident
     Tracker -->|writes backpack<br/>Tracked Objects| EventLog
     Matcher -->|writes Confirmed Matches| EventLog
     Incident -->|writes Flagged Incidents| EventLog
