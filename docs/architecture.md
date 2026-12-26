@@ -97,6 +97,29 @@ three separate builds.
 - Any biometric or facial recognition — object re-id only, by design (see
   docs/risks.md)
 
+## Future direction: this isn't the only shape
+
+Report generation here is on-demand and synchronous: the Operator asks,
+the Report Generator asks Ollama, done. That's a deliberate choice for
+this PoC's time and scope — it's one point in a much larger space of more
+automated, more "intelligent" architectures, not the one true next step.
+A few other shapes in that space, as examples rather than a plan:
+
+- **Event-driven, agent-exposed**: a watcher polls the Event Log for
+  pending incidents and exposes them over MCP, so an agent notices and
+  drafts work rather than waiting to be asked.
+- **Self-checking generation**: the drafting step verifies its own output
+  against the Event Log before it ever reaches a human — the system
+  decides what's trustworthy enough to surface, not just what to narrate.
+- **Agentic, tool-using drafting**: instead of a fixed prompt built in
+  advance, the model queries the Event Log itself for whatever context it
+  decides it needs while drafting, rather than being handed everything
+  up front.
+
+None of these are built or committed to — they're here so "what would you
+do with more time" has real, specific answers instead of a wave at
+"more AI."
+
 ## Known limitation, stated honestly
 
 CLIP-based cross-camera matching is a generalist image-similarity model
