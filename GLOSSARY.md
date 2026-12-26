@@ -54,6 +54,31 @@ The batch process that ingests footage through the Footage Source, runs
 detection, tracking, and matching, and writes the results to the Event
 Log. Runs once per demo; there is no live/continuous loop.
 
+**Detector**:
+The Pipeline component wrapping pretrained YOLO. Turns a frame into
+detections (box, class, confidence). Runs on both `person` and `backpack`
+classes, since detecting `person` costs nothing extra on a pretrained
+model.
+
+**Tracker**:
+The Pipeline component wrapping ByteTrack. Turns one camera's stream of
+detections into Tracked Objects, each carrying a representative Detected
+Crop. Tracks both classes; only `backpack` Tracked Objects go on to be
+persisted or matched.
+
+**Matcher**:
+The Pipeline component wrapping CLIP similarity. Compares `backpack`
+Tracked Objects across cameras and produces Confirmed Matches. Never
+compares `person` Tracked Objects — see Incident Detector.
+
+**Incident Detector**:
+The Pipeline component that applies the Flagged Incident rule: watches a
+`backpack` Tracked Object against any `person` Tracked Objects in the same
+camera, and flags it once no person has stayed within the proximity
+threshold for longer than the duration threshold. `person` Tracked
+Objects it uses exist only in memory for this purpose — never persisted,
+never identified, never matched across cameras.
+
 **Report Generator**:
 The Sentryline component that *requests* a drafted narrative — distinct
 from Ollama, which *generates* it. Triggered on demand by the Operator

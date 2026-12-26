@@ -77,8 +77,12 @@ three separate builds.
 - 2 self-filmed video clips, two camera angles
 - Pretrained detection (no training)
 - Per-camera tracking
-- Cross-camera matching via CLIP similarity, one object class (backpack,
-  standing in for "item of interest" — explicitly not a weapon)
+- Cross-camera matching via CLIP similarity, one object class persisted
+  and matched (backpack, standing in for "item of interest" — explicitly
+  not a weapon). `person` is also detected and tracked, but only
+  transiently, to judge proximity for the Flagged Incident rule — never
+  persisted, never matched across cameras (see
+  `docs/c4/level-3-pipeline.md`)
 - One shared event log (SQLite or JSON)
 - LLM-drafted incident report with a human-confirm step before it's final
 - Timeline / before-after view
@@ -88,7 +92,7 @@ three separate builds.
 - Weapon detection
 - Live/streaming video (we process recorded clips)
 - More than 2 cameras
-- More than one tracked object class
+- More than one object class persisted or matched across cameras
 - A trained re-identification model (CLIP similarity is a generalist
   stand-in, not a production re-id model — say so if asked)
 - Performance/scaling work
