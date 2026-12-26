@@ -46,8 +46,9 @@ three separate builds.
 [Automated   [Cross-Camera  [Incident Timeline
  Event        Object          Reconstruction]
  Reporting]   Tracking view]  reads the
- Claude API + reads the       event log
- human        event log
+ Ollama       reads the       event log
+ (qwen3:8b)   event log
+ + human
  confirm
      └─────────────┴─────────────┘
                    ▼
