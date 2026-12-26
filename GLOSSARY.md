@@ -118,3 +118,25 @@ Operator Confirmation step; don't call the whole dashboard "the
 verification step."
 _Avoid_: "the Streamlit app" alone — name it by what it's for, not what
 it's built with
+
+**Automated Event Reporting Tab**:
+The Operator Dashboard component for the Automated Event Reporting
+capability: reads Flagged Incidents and any existing report, triggers
+Report Generator on demand, renders the editable narrative and fact
+table, and writes Operator Confirmation.
+
+**Cross-Camera Object Tracking Tab**:
+The Operator Dashboard component for the Cross-Camera Object Tracking
+capability. Read-only: reads Tracked Objects and Confirmed Matches.
+
+**Incident Timeline Reconstruction Tab**:
+The Operator Dashboard component for the Incident Timeline
+Reconstruction capability. Read-only: reads the events before and after
+a Flagged Incident.
+
+**Clip Player**:
+The Operator Dashboard component shared by the two read-only tabs, for
+playing back the camera footage itself. Reads Camera Footage files
+directly — deliberately not through the Footage Source seam, since
+playback for a human and feeding frames to detection are different
+concerns.

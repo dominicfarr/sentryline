@@ -55,7 +55,7 @@ flowchart TD
     classDef external fill:#999999,color:#fff,stroke:#6b6b6b
 ```
 
-**Zooming further in.** Pipeline and Report Generator each get their own breakdown: [`docs/c4/level-3-pipeline.md`](docs/c4/level-3-pipeline.md) covers how detection, tracking, and cross-camera matching are split — including a real scope question (tracking people as well as backpacks) that only surfaced once the components got this specific — and [`docs/c4/level-3-report-generator.md`](docs/c4/level-3-report-generator.md) covers how a flagged incident actually becomes a drafted, human-confirmed report.
+**Zooming further in.** Pipeline, Report Generator, and the Operator Dashboard each get their own breakdown: [`docs/c4/level-3-pipeline.md`](docs/c4/level-3-pipeline.md) covers how detection, tracking, and cross-camera matching are split — including a real scope question (tracking people as well as backpacks) that only surfaced once the components got this specific — [`docs/c4/level-3-report-generator.md`](docs/c4/level-3-report-generator.md) covers how a flagged incident actually becomes a drafted, human-confirmed report, and [`docs/c4/level-3-operator-dashboard.md`](docs/c4/level-3-operator-dashboard.md) covers the three tabs and the one component they share.
 
 See also: [`docs/architecture.md`](docs/architecture.md) for scope and known limitations, [`docs/risks.md`](docs/risks.md) for the regulatory talking points, [`GLOSSARY.md`](GLOSSARY.md) for the project's vocabulary, and [`docs/adr/`](docs/adr/) for why specific technical choices were made.
 
