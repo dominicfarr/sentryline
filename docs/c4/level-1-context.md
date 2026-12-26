@@ -14,26 +14,18 @@ systems it talks to. No internal modules — that's Level 2 (Container).
 - **External system — Claude API**: the only other system Sentryline talks
   to, used to draft the incident narrative.
 
-```
-                    ┌─────────────────────┐
-                    │      Operator        │
-                    │   (reviews, confirms, │
-                    │  investigates events) │
-                    └──────────┬───────────┘
-                               │ uses
-                               ▼
-                    ┌─────────────────────┐
-         reads      │                     │   requests a
-    ┌───────────────┤     Sentryline      ├──────────────┐
-    │  recorded      │  (the one system,   │   drafted     │
-    │  clips         │   no internals      │   narrative   │
-    ▼  shown here)   │   shown here)       │               ▼
-┌─────────────┐      └─────────────────────┘      ┌─────────────────┐
-│   Camera     │                                   │   Claude API     │
-│   Footage    │                                   │  (Anthropic)     │
-│ (stands in   │                                   │  external system │
-│  for VMS/    │                                   └─────────────────┘
-│  camera      │
-│  infra)      │
-└─────────────┘
+```mermaid
+flowchart TD
+    Operator["Operator<br/>reviews, confirms,<br/>investigates events"]:::person
+    Sentryline["Sentryline<br/>the one system,<br/>no internals shown"]:::system
+    CameraFootage["Camera Footage<br/>stands in for VMS/<br/>camera infrastructure"]:::external
+    ClaudeAPI["Claude API (Anthropic)<br/>external system"]:::external
+
+    Operator -->|uses| Sentryline
+    Sentryline -->|reads recorded clips| CameraFootage
+    Sentryline -->|requests a drafted narrative| ClaudeAPI
+
+    classDef person fill:#08427b,color:#fff,stroke:#052e56
+    classDef system fill:#1168bd,color:#fff,stroke:#0b4884
+    classDef external fill:#999999,color:#fff,stroke:#6b6b6b
 ```
