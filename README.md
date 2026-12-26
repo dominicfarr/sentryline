@@ -2,6 +2,30 @@
 
 [![CI](https://github.com/dominicfarr/sentryline/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dominicfarr/sentryline/actions/workflows/ci.yml)
 
+
+<details>
+<summary>First time? Development setup</summary>
+## Development setup
+
+**Once per machine.** These install for your user, so you don't need a venv:
+
+- [uv](https://docs.astral.sh/uv/)
+- pre-commit: `uv tool install pre-commit==4.7.0` (the version CI uses; bump both together)
+- shellcheck: `brew install shellcheck`, or `uv tool install shellcheck-py`
+
+**Once per clone.** Git doesn't copy hooks when you clone, so run this in each new clone:
+
+```sh
+pre-commit install --install-hooks
+```
+
+This installs the hooks for both the `pre-commit` and `commit-msg` stages.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and the commit message format, and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the development practices.
+</details>
+
+
+
 A small, auditable, multi-camera incident-intelligence pipeline built on pretrained computer-vision models and an LLM — exploring how this class of physical-security-AI product gets built under the hood.
 
 ## How it's organized
@@ -58,24 +82,3 @@ flowchart TD
 **Zooming further in.** Pipeline and Report Generator each get their own breakdown: [`docs/c4/level-3-pipeline.md`](docs/c4/level-3-pipeline.md) covers how detection, tracking, and cross-camera matching are split — including a real scope question (tracking people as well as backpacks) that only surfaced once the components got this specific — and [`docs/c4/level-3-report-generator.md`](docs/c4/level-3-report-generator.md) covers how a flagged incident actually becomes a drafted, human-confirmed report.
 
 See also: [`docs/architecture.md`](docs/architecture.md) for scope and known limitations, [`docs/risks.md`](docs/risks.md) for the regulatory talking points, [`GLOSSARY.md`](GLOSSARY.md) for the project's vocabulary, and [`docs/adr/`](docs/adr/) for why specific technical choices were made.
-
-<details>
-<summary>First time? Development setup</summary>
-## Development setup
-
-**Once per machine.** These install for your user, so you don't need a venv:
-
-- [uv](https://docs.astral.sh/uv/)
-- pre-commit: `uv tool install pre-commit==4.7.0` (the version CI uses; bump both together)
-- shellcheck: `brew install shellcheck`, or `uv tool install shellcheck-py`
-
-**Once per clone.** Git doesn't copy hooks when you clone, so run this in each new clone:
-
-```sh
-pre-commit install --install-hooks
-```
-
-This installs the hooks for both the `pre-commit` and `commit-msg` stages.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and the commit message format, and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the development practices.
-</details>
