@@ -5,8 +5,35 @@ description = "Discussion-only interface skeleton for the Level 3 C4 designs. No
 requires-python = ">=3.11"
 
 [dependency-groups]
-dev = ["pytest>=8.3"]
+dev = [
+    "bandit>=1.9.4",
+    "pytest>=8.3",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# E  pycodestyle errors    — style issues `ruff format` doesn't already fix
+# F  Pyflakes              — undefined names, unused imports/variables
+# I  isort                 — import sorting/grouping
+# UP pyupgrade             — modernize syntax to target-version (py311);
+#                            this is what suggested StrEnum over (str, Enum)
+# B  flake8-bugbear        — common bug-risk patterns beyond plain Pyflakes
+#
+# Deliberately not selected: D (pydocstyle/docstring rules). This project's
+# style is terse by default — a docstring only where the behavior isn't
+# obvious from the interface — so blanket docstring-presence/format rules
+# would fight that rather than help it.
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
