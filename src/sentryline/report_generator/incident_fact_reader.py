@@ -28,4 +28,29 @@ class IncidentFactReader:
         self._event_log = event_log
 
     def read(self, incident_id: str) -> IncidentFacts:
-        raise NotImplementedError
+        incident = self._event_log.read_flagged_incident(incident_id)
+        backpack = incident.backpack_tracked_object
+
+        confirmed_match = None
+        for match in self._event_log.read_confirmed_matches():
+            if backpack in (match.tracked_object_a, match.tracked_object_b):
+                confirmed_match = match
+                break
+
+        if confirmed_match is None:
+            backpack_tracked_objects = [backpack]
+        else:
+            other = (
+                confirmed_match.tracked_object_b
+                if confirmed_match.tracked_object_a == backpack
+                else confirmed_match.tracked_object_a
+            )
+            backpack_tracked_objects = [backpack, other]
+
+        return IncidentFacts(
+            incident=incident,
+            backpack_tracked_objects=backpack_tracked_objects,
+            confirmed_match=confirmed_match,
+            before_crop=None,
+            after_crop=None,
+        )

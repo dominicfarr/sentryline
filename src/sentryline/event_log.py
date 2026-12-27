@@ -29,7 +29,9 @@ class EventLog(Protocol):
 
     def write_flagged_incident(self, incident: FlaggedIncident) -> None: ...
 
-    def read_flagged_incident(self, incident_id: str) -> FlaggedIncident: ...
+    def read_flagged_incident(self, incident_id: str) -> FlaggedIncident:
+        """Raises KeyError if no Flagged Incident exists for incident_id."""
+        ...
 
     def read_tracked_objects(
         self, camera_id: str | None = None

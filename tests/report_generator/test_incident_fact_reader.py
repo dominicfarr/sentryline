@@ -1,5 +1,6 @@
 """Incident Fact Reader: reads an incident's context from the Event Log."""
 
+import pytest
 from report_generator_fakes import FakeEventLog, make_backpack, make_incident
 
 from sentryline.domain import ConfirmedMatch
@@ -49,6 +50,15 @@ def test_given_an_unmatched_incident_when_read_then_confirmed_match_is_none():
     assert facts.incident == incident
     assert facts.confirmed_match is None
     assert facts.backpack_tracked_objects == [incident.backpack_tracked_object]
+
+
+def test_given_an_unknown_incident_id_when_read_then_key_error_is_raised():
+    """Given no Flagged Incident exists for the id,
+    when its facts are read,
+    then the Event Log's own not-found contract (KeyError) propagates.
+    """
+    with pytest.raises(KeyError):
+        IncidentFactReader(FakeEventLog()).read("missing-id")
 
 
 # The before/after thumbnails are optional in IncidentFacts, but neither the
