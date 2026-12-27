@@ -5,6 +5,8 @@ doesn't erase the original).
 
 from __future__ import annotations
 
+from dataclasses import replace
+from datetime import UTC, datetime
 from typing import Protocol
 
 from ..domain import AutomatedEventReport
@@ -37,7 +39,10 @@ class AutomatedEventReportingTab:
         existing report is confirmed — see
         docs/c4/level-3-report-generator.md Design decisions.
         """
-        raise NotImplementedError
+        existing = self._event_log.read_report(incident_id)
+        if existing is not None and existing.is_confirmed:
+            return existing
+        return self._report_generator.generate_report(incident_id)
 
     def confirm(
         self, incident_id: str, confirmed_narrative: str
@@ -46,4 +51,17 @@ class AutomatedEventReportingTab:
         field on the Automated Event Report, never touching
         `original_narrative`. See GLOSSARY.md: Operator Confirmation.
         """
-        raise NotImplementedError
+        existing = self._event_log.read_report(incident_id)
+        if existing is None:
+            raise ValueError(
+                f"no report exists for incident_id {incident_id!r}; confirm() "
+                "requires an existing report (see implementation plan's "
+                "Review Focus on undesigned contracts)"
+            )
+        updated = replace(
+            existing,
+            confirmed_narrative=confirmed_narrative,
+            confirmed_at=datetime.now(UTC),
+        )
+        self._event_log.write_report(updated)
+        return updated
