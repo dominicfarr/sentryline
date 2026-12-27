@@ -1,0 +1,32 @@
+"""Detector: wraps pretrained YOLO. See docs/c4/level-3-pipeline.md."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Protocol
+
+from ..domain import BoundingBox, ObjectClass
+from .footage_source import Frame
+
+
+@dataclass(frozen=True)
+class Detection:
+    bounding_box: BoundingBox
+    object_class: ObjectClass
+    confidence: float
+
+
+class Detector(Protocol):
+    """Runs on both `person` and `backpack` classes — detecting `person`
+    costs nothing extra on a pretrained model, and the Flagged Incident rule
+    needs it. See GLOSSARY.md: Detector.
+    """
+
+    def detect(self, frame: Frame) -> list[Detection]: ...
+
+
+class YoloDetector:
+    """Concrete adapter wrapping pretrained YOLO. We train nothing."""
+
+    def detect(self, frame: Frame) -> list[Detection]:
+        raise NotImplementedError

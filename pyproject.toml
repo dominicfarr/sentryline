@@ -1,0 +1,12 @@
+[project]
+name = "sentryline-skeleton"
+version = "0.0.0"
+description = "Discussion-only interface skeleton for the Level 3 C4 designs. Not the formal Python stack ticket (docs/DEVELOPMENT.md); lives only on discussion/level-3-skeletons."
+requires-python = ">=3.11"
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
