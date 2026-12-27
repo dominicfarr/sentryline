@@ -8,6 +8,7 @@ requires-python = ">=3.11"
 dev = [
     "bandit>=1.9.4",
     "pytest>=8.3",
+    "pytest-cov>=7.1.0",
     "ruff>=0.17.8",
     "ty>=1.5.0",
 ]
