@@ -23,5 +23,10 @@ class IncidentTimelineReconstructionTab:
         """Events before and after the incident. Return type left loose at
         skeleton stage — a real design would need its own small
         TimelineEvent type; out of scope for this discussion skeleton.
+
+        Placeholder: consults the Event Log for the incident but doesn't
+        yet reconstruct any entries — the timeline-entry shape isn't
+        designed yet (see the implementation plan's Review Focus).
         """
-        raise NotImplementedError
+        self._event_log.read_flagged_incident(incident_id)
+        return []
