@@ -29,4 +29,6 @@ class ReportGenerator:
         docs/c4/level-3-report-generator.md's Diagram for the call order
         this method stands in for.
         """
-        raise NotImplementedError
+        facts = self._fact_reader.read(incident_id)
+        narrative = self._narrative_generator.generate(facts)
+        return self._draft_writer.write(facts, narrative)
