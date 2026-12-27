@@ -33,7 +33,7 @@ class BoundingBox:
 
     @property
     def centroid(self) -> tuple[float, float]:
-        raise NotImplementedError
+        return ((self.x1 + self.x2) / 2, (self.y1 + self.y2) / 2)
 
 
 @dataclass(frozen=True)

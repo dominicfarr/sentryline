@@ -17,6 +17,7 @@ from sentryline.pipeline.incident_detector import (
     DURATION_THRESHOLD_SECONDS,
     PROXIMITY_THRESHOLD_PIXELS,
     IncidentDetector,
+    UnattendedBackpackDetector,
     centroid_distance,
 )
 
@@ -28,7 +29,7 @@ LIMIT = int(DURATION_THRESHOLD_SECONDS)
 
 @pytest.fixture
 def detector() -> IncidentDetector:
-    raise NotImplementedError("no concrete IncidentDetector in the skeleton")
+    return UnattendedBackpackDetector()
 
 
 @pytest.fixture
