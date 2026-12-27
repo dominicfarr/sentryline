@@ -19,7 +19,7 @@ class CrossCameraObjectTrackingTab:
         self._clip_player = clip_player
 
     def tracked_objects(self) -> list[TrackedObject]:
-        raise NotImplementedError
+        return self._event_log.read_tracked_objects()
 
     def confirmed_matches(self) -> list[ConfirmedMatch]:
-        raise NotImplementedError
+        return self._event_log.read_confirmed_matches()
