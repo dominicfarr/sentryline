@@ -1,6 +1,6 @@
 # C4 Level 3 — Operator Dashboard (Component)
 
-Status: draft, written up for review — not yet final.
+Status: approved — design review closed 2026-12-26.
 
 One level in from Level 2: the components inside the Operator Dashboard
 container. The Event Log, Report Generator, and Camera Footage are shown
@@ -11,8 +11,11 @@ changes here.
 
 - **Automated Event Reporting Tab**: reads Flagged Incidents and any
   existing report from the Event Log, triggers Report Generator on
-  demand, renders the editable narrative and fact table, and writes
-  Operator Confirmation back to the Event Log.
+  demand, renders the editable narrative and fact table (including a
+  retryable Generation Failed state), and writes Operator Confirmation
+  back to the Event Log — as a confirmed narrative field distinct from
+  the original, unedited narrative Draft Writer wrote (see Design
+  decisions below).
 - **Cross-Camera Object Tracking Tab**: read-only. Reads Tracked Objects
   (both cameras) and Confirmed Matches from the Event Log.
 - **Incident Timeline Reconstruction Tab**: read-only. Reads the events
@@ -21,7 +24,7 @@ changes here.
   show the actual footage, not just data. Plays back the two camera
   files directly.
 
-## A choice worth naming: Clip Player skips the Footage Source seam
+## Important: Clip Player skips the Footage Source seam
 
 Footage Source exists to feed frames into detection and tracking — a
 different job from serving a video file to a browser widget so a human
@@ -29,6 +32,19 @@ can watch it. Clip Player reads the Camera Footage files directly rather
 than going through that seam. Forcing both concerns through one
 abstraction would couple them for no real benefit; recognizing when *not*
 to reuse a seam is as much a design decision as building one.
+
+## Design decision closing this review: confirming an edit doesn't erase the original
+
+Confirmation can follow an edit to the rendered narrative. Rather than
+overwrite Draft Writer's original Ollama-drafted text, the Reporting Tab
+writes the (possibly edited) confirmed text as its own field in the
+Automated Event Report. The original stays available for audit, which is
+the concrete form of `docs/risks.md`'s "draft an operator signs off on,
+not an autonomous record" claim — an auditor can tell what the LLM
+actually said versus what the Operator approved. See
+`docs/c4/level-3-report-generator.md` for how the original is written and
+when it's replaced (only by a full regeneration, which is overwrite-only
+and blocked once confirmed).
 
 ## Diagram
 

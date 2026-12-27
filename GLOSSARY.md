@@ -26,11 +26,21 @@ match anywhere in the product.
 
 **Flagged Incident**:
 The trigger for everything downstream: a Tracked Object (backpack) with no
-person within proximity for longer than the configured duration threshold
-(target 15s, tunable). Produces an Automated Event Report and unlocks
-Incident Timeline Reconstruction for that moment.
+person within the Proximity Threshold for longer than the configured
+duration threshold (target 15s, tunable). Produces an Automated Event
+Report and unlocks Incident Timeline Reconstruction for that moment.
 _Avoid_: Alert, event (an "event" is any logged occurrence; a Flagged
 Incident is specifically one that crossed the unattended-object threshold)
+
+**Proximity Threshold**:
+The pixel distance between a backpack Tracked Object's and a person
+Tracked Object's bounding-box centroids, in the same camera frame. A
+distance at or below this threshold (`distance <= threshold`, inclusive)
+counts as attending the backpack; a distance above it does not. A
+pixel-space measurement, not a real-world distance — see the known
+limitation in `docs/architecture.md`. The Incident Detector compares it
+on every frame; crossing it starts or resets the duration-threshold clock
+behind Flagged Incident.
 
 **Detected Crop**:
 The cropped region of a single frame containing one detection (e.g. one
@@ -99,16 +109,36 @@ same seam-plus-adapter shape as Footage Source/Recorded Clip Adapter in
 Pipeline.
 _Avoid_: "the Ollama call" — name the seam, not today's adapter
 
+**Automated Event Report**:
+The record produced for a Flagged Incident: a fact table (flag time,
+camera labels, similarity score, crop thumbnails) plus narrative text.
+Holds the original narrative Draft Writer wrote from Ollama's output,
+unedited and kept for audit, and — once written — a separate confirmed
+narrative, which may differ if the Operator edited it before confirming.
+Unconfirmed until Operator Confirmation exists.
+_Avoid_: "the report" once both narrative fields exist — say "original
+narrative" or "confirmed narrative" when the distinction matters.
+
 **Draft Writer**:
 The Report Generator component that assembles the fact table and the
 narrative text into the draft Automated Event Report, and writes it to
-the Event Log as unconfirmed.
+the Event Log as unconfirmed — overwriting any existing draft for that
+incident (no version history). Writes Generation Failed instead of a
+narrative, if the Narrative Generator's call fails.
+
+**Generation Failed**:
+The status Draft Writer writes to the Event Log in place of a narrative,
+when the Narrative Generator's call to Ollama fails or times out.
+Distinct from no report having been requested yet — the Automated Event
+Reporting Tab renders this as retryable, not as an empty state.
 
 **Operator Confirmation**:
 The human sign-off step before an Automated Event Report counts as final —
 mirrors the real product's "operator-confirmed" claim. An unconfirmed
-report is a draft. Lives only in the Automated Event Reporting tab of the
-Operator Dashboard; the other two tabs are read-only.
+report is a draft. Writing it also writes the confirmed narrative — the
+Operator's (possibly edited) text — as its own field, leaving Draft
+Writer's original narrative untouched. Lives only in the Automated Event
+Reporting tab of the Operator Dashboard; the other two tabs are read-only.
 
 **Operator Dashboard**:
 The Streamlit app as a whole — the three tabs (Automated Event Reporting,
@@ -123,7 +153,8 @@ it's built with
 The Operator Dashboard component for the Automated Event Reporting
 capability: reads Flagged Incidents and any existing report, triggers
 Report Generator on demand, renders the editable narrative and fact
-table, and writes Operator Confirmation.
+table (including a retryable Generation Failed state), and writes
+Operator Confirmation.
 
 **Cross-Camera Object Tracking Tab**:
 The Operator Dashboard component for the Cross-Camera Object Tracking

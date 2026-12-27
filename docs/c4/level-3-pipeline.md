@@ -1,6 +1,6 @@
 # C4 Level 3 — Pipeline (Component)
 
-Status: draft, written up for review — not yet final.
+Status: approved — design review closed 2026-12-26.
 
 One level in from Level 2: the components inside the Pipeline container.
 Camera Footage and the Event Log are shown for context, exactly as they
@@ -20,10 +20,11 @@ appear at Level 2 — nothing about them changes here.
   across the two cameras only → Confirmed Matches.
 - **Incident Detector**: applies the Flagged Incident rule. Watches a
   backpack Tracked Object and any `person` Tracked Objects in the same
-  camera; flags when no person stays within the proximity threshold for
-  longer than the duration threshold.
+  camera; flags when no person's bounding-box centroid stays at or below
+  the Proximity Threshold (pixel distance between centroids, same frame,
+  inclusive — see `GLOSSARY.md`) for longer than the duration threshold.
 
-## A scope clarification this level surfaced
+## Important: `person` detection is transient, never persisted
 
 `docs/architecture.md`'s scope said "one tracked object class," which
 reads as if only `backpack` is ever detected. That's not quite right: the
@@ -36,6 +37,18 @@ proximity — never logged, never identified, never matched across
 cameras. This sharpens, rather than contradicts, the no-biometrics stance
 in `docs/risks.md`: people are detected transiently to judge "is this
 unattended," never tracked or identified as individuals.
+
+## Design decision closing this review: proximity metric
+
+"Proximity" needed a concrete definition before this design could be
+marked approved. Chosen: **pixel centroid-to-centroid distance** between
+a backpack Tracked Object's and a person Tracked Object's bounding boxes,
+in the same camera frame, under a fixed Proximity Threshold (see
+`GLOSSARY.md`). Rejected: bounding-box overlap / expanded-zone, which is
+more robust to camera distance and scale but adds a tuning parameter this
+PoC doesn't need. This is a pixel-space measurement, not a real-world
+distance — consistent with the generalist, non-topology-aware approach
+already documented as a known limitation in `docs/architecture.md`.
 
 ## Diagram
 

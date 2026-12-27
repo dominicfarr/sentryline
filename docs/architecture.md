@@ -1,6 +1,7 @@
 # Sentryline — architecture (draft)
 
-Status: design in progress, not yet approved for implementation.
+Status: approved for implementation (Level 3 component designs for
+Pipeline, Report Generator, and Operator Dashboard) as of 2026-12-26.
 
 ## What this is
 
@@ -133,3 +134,22 @@ produce more false matches at real-world scale with many similar-looking
 bags and no camera-topology constraints. A production system would use an
 embedding model trained specifically for re-identification, likely
 combined with known camera layout/timing constraints.
+
+## Design decisions closing the review (2026-12-26)
+
+Four questions were still open across the Level 3 component docs; each
+is now resolved, with detail in the relevant doc:
+
+- **Proximity measurement** (Incident Detector): pixel centroid-to-
+  centroid distance between a backpack and a person Tracked Object, in
+  the same camera frame. See `docs/c4/level-3-pipeline.md` and
+  `GLOSSARY.md`'s Proximity Threshold entry.
+- **Report regeneration** (Report Generator): overwrite-only, no draft
+  version history. See `docs/c4/level-3-report-generator.md`.
+- **Narrative audit trail** (Operator Dashboard): the original Ollama-
+  drafted narrative and the operator-confirmed narrative are both
+  retained, as separate fields. See
+  `docs/c4/level-3-operator-dashboard.md`.
+- **LLM failure handling** (Report Generator): an explicit "Generation
+  Failed" status is written to the Event Log rather than the request
+  silently vanishing. See `docs/c4/level-3-report-generator.md`.
