@@ -1,7 +1,7 @@
 [project]
-name = "sentryline-skeleton"
+name = "sentryline"
 version = "0.0.0"
-description = "Discussion-only interface skeleton for the Level 3 C4 designs. Not the formal Python stack ticket (docs/DEVELOPMENT.md); lives only on discussion/level-3-skeletons."
+description = "Multi-camera incident-intelligence PoC: pretrained-model detection and tracking, cross-camera matching, and an on-demand, operator-confirmed incident report. Not yet the formal Python stack ticket (docs/DEVELOPMENT.md)."
 requires-python = ">=3.11"
 
 [dependency-groups]

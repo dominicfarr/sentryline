@@ -211,7 +211,7 @@ wheels = [
 ]
 
 [[package]]
-name = "sentryline-skeleton"
+name = "sentryline"
 version = "0.0.0"
 source = { virtual = "." }
 
