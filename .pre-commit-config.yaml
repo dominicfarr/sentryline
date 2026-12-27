@@ -39,3 +39,34 @@ repos:
         # Keep this on the same major version as the @commitlint/cli the
         # hook's rev ships (`npm view @commitlint/config-conventional version`).
         additional_dependencies: ["@commitlint/config-conventional@21.2.4"]
+
+  # Provisional local-only Python checks, added ad hoc for discussion/
+  # level-3-skeletons. NOT the dev-standards hook fragment
+  # (hooks/python.yaml: ruff, pyright, pytest) pulled via the formal
+  # stack-adoption ticket (docs/DEVELOPMENT.md Stacks section) — that
+  # fragment uses pyright, not ty, and has no bandit. Revisit via that
+  # ticket, with its gate-proof.sh proof, before this reaches main.
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]
+      - id: ty-check
+        name: ty check
+        entry: uv run ty check src
+        language: system
+        pass_filenames: false
+        types: [python]
+      - id: bandit
+        name: bandit
+        entry: uv run bandit -c pyproject.toml -r src -q
+        language: system
+        pass_filenames: false
+        types: [python]
