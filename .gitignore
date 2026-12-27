@@ -43,6 +43,7 @@ build/
 .mypy_cache/
 .coverage
 .coverage.*
+coverage.xml
 htmlcov/
 
 # JS/TS and Svelte (package-lock.json IS committed)
