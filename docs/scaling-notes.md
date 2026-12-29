@@ -90,35 +90,37 @@ something to run at full scale, let alone over all history.
 
 ## Closed-loop deployment
 
-Not every site this could watch can reach the internet — but it's worth
-being precise about which ones. A typical enterprise SOC is connected,
-not isolated: it needs continuous access to logs, cloud services, and
-threat-intel feeds. Air-gapping isn't a SOC property; it's a property of
-what's being monitored. OT/ICS, critical infrastructure, defense, and
-classified facilities often run their operational networks isolated —
-sometimes a true air gap, more often segmented and only loosely
-internet-routable — and whatever monitors them has to be deployed inside
-that enclave rather than assume it can phone out. Physical-security video
-is exactly the kind of system that tends to end up inside one of those
-enclaves. There's a more mundane reason too: plenty of camera and VMS
-estates are just old. They were installed before cloud integration was
-the default, never got upgraded, and stayed offline out of inertia and
-budget rather than policy. A real version of this product would need to
-sell on-prem as well as hosted — not every customer's network looks like
-a typical cloud-connected SOC, and not every offline site is offline on
-purpose.
+I don't have data on which customers would actually need this to run
+fully offline, so this isn't a claim about who does. It's a question
+about what it would take, technically, for the "intelligence" this
+pipeline runs on to stay on-prem end to end, if a customer needed that.
 
-This project already leans that way: narrative drafting runs on a local
-Ollama model rather than a hosted API, specifically so the whole pipeline
-can run offline (see
-[ADR 0002](adr/0002-local-llm-for-report-drafting.md)). Separate work
-comparing local models for agentic tool-calling tasks found they can hold
-up reasonably well offline. That's not proof it holds up here — matching
-and narrative drafting are a different workload — but it's the reason
-going local for this project isn't a leap of faith.
+The intelligence stack here is already three local models: YOLO
+(pretrained, via the Detector), ByteTrack (via the Tracker), and CLIP
+embeddings compared by cosine similarity (via `ClipMatcher`, once the
+placeholder in ADR 0001 is replaced with the real thing). None of them
+call out anywhere. Narrative drafting runs locally too, by design: Ollama
+(qwen3:8b), not a hosted API — see
+[ADR 0002](adr/0002-local-llm-for-report-drafting.md). Separate work
+comparing local models for agentic tool-calling tasks found they can
+hold up reasonably well offline. That's not proof it holds up here —
+matching and narrative drafting are a different workload — but it's the
+reason going local for this project isn't a leap of faith.
+
+Anything added on top of that would need the same discipline to stay
+fully on-prem. Free-text search over past incident reports needs a local
+embedding model, not a hosted vector-search API. Pulling structured
+entities — names, vehicle plates, locations — out of a drafted narrative
+needs a local NLP pipeline, something like spaCy, not a hosted NLP
+service. Chaining steps together into something more agent-like
+(LangChain or similar) needs every tool call in that chain, including
+whatever model is doing the reasoning, to stay local too. Each case is
+the same seam pattern already used for the Narrative Generator: a local
+adapter behind the seam, not an assumption that a hosted API is there to
+call.
 
 Whichever option gets picked from the camera-count section above has to
-run fully on-prem too. That rules out hosted vector-DB SaaS unless it has
-a self-hosted option, and it rules out any "just call an API" shortcut for
-the matching side the same way ADR 0002 already ruled it out for
-narrative drafting.
+run fully on-prem too, for the same reason. That rules out hosted
+vector-DB SaaS unless it has a self-hosted option, and it rules out any
+"just call an API" shortcut for the matching side the same way
+ADR 0002 already ruled it out for narrative drafting.
