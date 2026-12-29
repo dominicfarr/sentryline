@@ -1,0 +1,76 @@
+# Scaling notes
+
+This project is a proof of concept, built at demo scale on purpose. These
+notes take the one scenario the README describes — a backpack carried into
+camera 1's view, left alone in camera 2's view, matched and flagged — and
+ask what breaks as that scenario gets scaled up. Two axes: how many
+cameras, and whether the deployment can reach the outside world at all.
+
+## Camera count: 5, 10, 100, 1,000
+
+`Matcher` (`ClipMatcher`) compares every `backpack` Tracked Object against
+every other one, across all cameras, to find Confirmed Matches — see
+[ADR 0001](adr/0001-clip-similarity-for-cross-camera-matching.md). That's
+fine for a demo: a handful of cameras, a short clip, a few dozen tracked
+objects. It doesn't stay fine.
+
+**Where it hurts.** The comparison count grows with the total number of
+backpack Tracked Objects seen, not with camera count directly — and in a
+system that runs continuously rather than once per demo, that total only
+goes up. All-pairs comparison is quadratic in that number. The failure
+mode isn't a crash: a missed match is silent. Nothing errors when two
+Tracked Objects that are actually the same backpack never get compared, or
+get compared too late. Recall degrades quietly, which means it needs its
+own monitoring — sampling, periodic re-scans, human spot-checks — separate
+from whatever already watches for uptime or errors.
+
+**Options, and what each one costs:**
+
+- **Time-windowed gallery.** Only compare a new Tracked Object against
+  others seen in the last N seconds, per camera, instead of the whole
+  history. Bounds the cost to new detections × gallery size. Costs recall
+  on anything that resurfaces after the window closes — a backpack set
+  down, picked back up an hour later, and matched again would be missed.
+- **Candidate pruning by camera topology.** Only compare across cameras
+  that have a plausible handoff between them (adjacent, on a route),
+  using a topology graph. Cuts the comparison count sharply. Costs
+  maintenance: the graph has to be kept current as cameras are added,
+  removed, or physically moved, and a wrong edge either misses real
+  handoffs or wastes the pruning.
+- **ANN index** (FAISS, HNSW, pgvector, Milvus). Replaces exhaustive
+  comparison with an approximate nearest-neighbour lookup. Only pays off
+  once `Matcher`'s similarity is a real CLIP embedding rather than today's
+  placeholder (see the note on that in the matcher itself) — indexing a
+  placeholder buys nothing. Costs infrastructure: an index to run,
+  tune, and keep in sync with whatever retention policy applies to
+  Tracked Objects.
+- **LSH bucketing.** Similar shape to an ANN index — trades exhaustive
+  recall for bounded cost — but cheaper to run and coarser. Reasonable
+  when approximate-nearest-neighbour infrastructure isn't worth standing
+  up yet.
+
+None of these is free, and none of them is a correctness fix — they're all
+the same trade: less exhaustive, more bounded, and quietly worse recall
+unless that's measured on purpose.
+
+## Closed-loop deployment
+
+Security operations centres often run air-gapped or otherwise
+closed networks, by policy rather than by choice. A real version of this
+product would need to sell on-prem as well as hosted, not assume every
+customer can reach the internet.
+
+This project already leans that way: narrative drafting runs on a local
+Ollama model rather than a hosted API, specifically so the whole pipeline
+can run offline (see
+[ADR 0002](adr/0002-local-llm-for-report-drafting.md)). Separate work
+comparing local models for agentic tool-calling tasks found they can hold
+up reasonably well offline. That's not proof it holds up here — matching
+and narrative drafting are a different workload — but it's the reason
+going local for this project isn't a leap of faith.
+
+Whichever option gets picked from the camera-count section above has to
+run fully on-prem too. That rules out hosted vector-DB SaaS unless it has
+a self-hosted option, and it rules out any "just call an API" shortcut for
+the matching side the same way ADR 0002 already ruled it out for
+narrative drafting.

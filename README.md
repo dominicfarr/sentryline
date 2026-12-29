@@ -31,6 +31,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and the commit message f
 
 A small, auditable, multi-camera incident-intelligence pipeline built on pretrained computer-vision models and an LLM — exploring how this class of physical-security-AI product gets built under the hood.
 
+## What this is
+
+This is a proof of concept, not a product: a way to learn where systems like this get hard, by building one.
+
+The scenario it's built around: someone carries a backpack into camera 1's view, walks off, and the backpack is left alone in camera 2's view. The pipeline flags it once nobody's near it — that's the trigger, on its own. Separately, it works out where else the backpack has been seen, stitching the handoff back to camera 1 so the report can say who had it last, not just that it was abandoned.
+
+[`docs/scaling-notes.md`](docs/scaling-notes.md) takes that scenario further: what breaks as the install grows, and what it takes to run somewhere that can't phone out at all.
+
 ## How it's organized
 
 Sentryline is small on purpose, but structured the way a larger version of this system would be: as a set of C4 diagrams, one zoom level at a time, in [`docs/c4/`](docs/c4/).
