@@ -1,4 +1,4 @@
-# sentryline
+# Sentryline
 
 [![CI](https://github.com/dominicfarr/sentryline/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dominicfarr/sentryline/actions/workflows/ci.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dominicfarr_sentryline&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dominicfarr_sentryline)
