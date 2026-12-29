@@ -43,7 +43,7 @@ jobs:
         # their implementation (red by design). The test suite's own pass/
         # fail gate is base CI's job, once it has one; this step only needs
         # coverage.xml, which pytest-cov writes regardless of outcome.
-        run: uv run --locked pytest --cov=src --cov-report=xml
+        run: uv run --locked --no-build pytest --cov=src --cov-report=xml
         continue-on-error: true
 
       - name: SonarQube Cloud
