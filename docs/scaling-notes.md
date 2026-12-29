@@ -90,10 +90,23 @@ something to run at full scale, let alone over all history.
 
 ## Closed-loop deployment
 
-Security operations centres often run air-gapped or otherwise
-closed networks, by policy rather than by choice. A real version of this
-product would need to sell on-prem as well as hosted, not assume every
-customer can reach the internet.
+Not every site this could watch can reach the internet — but it's worth
+being precise about which ones. A typical enterprise SOC is connected,
+not isolated: it needs continuous access to logs, cloud services, and
+threat-intel feeds. Air-gapping isn't a SOC property; it's a property of
+what's being monitored. OT/ICS, critical infrastructure, defense, and
+classified facilities often run their operational networks isolated —
+sometimes a true air gap, more often segmented and only loosely
+internet-routable — and whatever monitors them has to be deployed inside
+that enclave rather than assume it can phone out. Physical-security video
+is exactly the kind of system that tends to end up inside one of those
+enclaves. There's a more mundane reason too: plenty of camera and VMS
+estates are just old. They were installed before cloud integration was
+the default, never got upgraded, and stayed offline out of inertia and
+budget rather than policy. A real version of this product would need to
+sell on-prem as well as hosted — not every customer's network looks like
+a typical cloud-connected SOC, and not every offline site is offline on
+purpose.
 
 This project already leans that way: narrative drafting runs on a local
 Ollama model rather than a hosted API, specifically so the whole pipeline
