@@ -7,8 +7,7 @@
 
 
 <details>
-<summary>First time? Development setup</summary>
-## Development setup
+    <summary>First time? Development setup</summary>
 
 **Once per machine.** These install for your user, so you don't need a venv:
 
@@ -27,11 +26,14 @@ This installs the hooks for both the `pre-commit` and `commit-msg` stages.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and the commit message format, and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the development practices.
 </details>
 
+<details>
+    <summary>What is this</summary>
+
 
 
 A small, auditable, multi-camera incident-intelligence pipeline built on pretrained computer-vision models and an LLM — exploring how this class of physical-security-AI product gets built under the hood.
 
-## What this is
+
 
 This is a proof of concept, not a product: a way to learn where systems like this get hard, by building one.
 
@@ -39,7 +41,10 @@ The scenario it's built around: someone carries a backpack into camera 1's view,
 
 [`docs/scaling-notes.md`](docs/scaling-notes.md) takes that scenario further: what breaks as the install grows, and what it takes to run somewhere that can't phone out at all.
 
-## How it's organized
+</details>
+
+<details>
+<summary>How it's organized</summary>
 
 Sentryline is small on purpose, but structured the way a larger version of this system would be: as a set of C4 diagrams, one zoom level at a time, in [`docs/c4/`](docs/c4/).
 
