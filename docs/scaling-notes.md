@@ -14,15 +14,31 @@ every other one, across all cameras, to find Confirmed Matches — see
 fine for a demo: a handful of cameras, a short clip, a few dozen tracked
 objects. It doesn't stay fine.
 
-**Where it hurts.** The comparison count grows with the total number of
-backpack Tracked Objects seen, not with camera count directly — and in a
-system that runs continuously rather than once per demo, that total only
-goes up. All-pairs comparison is quadratic in that number. The failure
-mode isn't a crash: a missed match is silent. Nothing errors when two
-Tracked Objects that are actually the same backpack never get compared, or
-get compared too late. Recall degrades quietly, which means it needs its
-own monitoring — sampling, periodic re-scans, human spot-checks — separate
-from whatever already watches for uptime or errors.
+**Why it's quadratic.** The matching loop is `for a, b in
+combinations(backpacks, 2)` (`matcher.py`, line 49): every unordered pair
+of backpack Tracked Objects, `n(n-1)/2` pairs for `n` backpacks, which is
+`O(n²)`. The per-camera check runs after the pair is already generated, so
+it skips same-camera pairs cheaply but doesn't reduce how many pairs get
+generated in the first place. Concretely:
+
+| backpack Tracked Objects (n) | pairs compared |
+| --- | --- |
+| 10 | 45 |
+| 100 | 4,950 |
+| 1,000 | 499,500 |
+
+Double `n` and the pair count roughly quadruples. And `n` here is every
+backpack Tracked Object passed into one `match()` call — in this PoC
+that's bounded by one short demo clip, but in a system that runs
+continuously it's "every backpack ever tracked" unless something prunes
+it, which only grows over time.
+
+**Where it hurts.** The failure mode isn't a crash: a missed match is
+silent. Nothing errors when two Tracked Objects that are actually the
+same backpack never get compared, or get compared too late. Recall
+degrades quietly, which means it needs its own monitoring — sampling,
+periodic re-scans, human spot-checks — separate from whatever already
+watches for uptime or errors.
 
 **Options, and what each one costs:**
 
