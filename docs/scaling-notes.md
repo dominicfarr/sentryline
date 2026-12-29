@@ -69,6 +69,25 @@ None of these is free, and none of them is a correctness fix — they're all
 the same trade: less exhaustive, more bounded, and quietly worse recall
 unless that's measured on purpose.
 
+**Measuring the recall that trade costs.** Run the same batch of footage
+through two passes: whatever bounded method is live, and an offline,
+unbounded `combinations(backpacks, 2)` pass with no window or pruning.
+Diff the two Confirmed Match sets. Anything exhaustive found that the
+bounded pass didn't is a missed match — a measured recall number for that
+batch, not a guess, and something to tune the bounded parameters against
+(widen the window, add a topology edge, loosen an ANN setting) until it
+clears whatever bar the risk tolerance sets.
+
+That ceiling is relative to this project's own similarity function, not
+an independent ground truth: if CLIP similarity itself misses a true
+match, exhaustive comparison misses it too, since it's running the same
+check over every pair instead of a bounded subset. This technique checks
+whether bounding the search space cost matches the system could already
+find — not whether the system is right about what a match is, which
+needs human-labeled ground truth instead. And exhaustive comparison is
+still `O(n²)`: a batch job to run on a sample on a schedule, not
+something to run at full scale, let alone over all history.
+
 ## Closed-loop deployment
 
 Security operations centres often run air-gapped or otherwise
